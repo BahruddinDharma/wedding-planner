@@ -978,8 +978,7 @@
           <div class="flex items-center gap-2.5 flex-wrap">
             <select id="filter-journey-status" class="px-3 py-2 rounded-lg border border-stone-200 text-sm bg-ivory focus:outline-none focus:ring-2 focus:ring-rosewood/30">
               <option value="all">Semua Status</option>
-              <option value="Belum">Belum</option>
-              <option value="Proses">Proses</option>
+              <option value="Belum">Belum Selesai</option>
               <option value="Selesai">Selesai</option>
             </select>
             <button id="btn-open-journey-item-modal" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rosewood hover:bg-rosewoodDark text-white text-sm font-medium shadow-sm transition">
@@ -1156,12 +1155,13 @@
   <div id="modal-budget" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-semibold text-ink">Tambah Item Anggaran</h3>
+        <h3 id="modal-budget-title" class="text-lg font-semibold text-ink">Tambah Item Anggaran</h3>
         <button type="button" data-close-modal="modal-budget" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form id="form-budget" class="space-y-3.5">
+        <input id="b-id" type="hidden" />
         <div>
           <label class="block text-xs font-medium text-muted mb-1">Nama Item</label>
           <input id="b-item" type="text" required placeholder="Contoh: Sewa Gedung & Ballroom" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
@@ -1208,12 +1208,13 @@
   <div id="modal-guest" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-semibold text-ink">Tambah Tamu Undangan</h3>
+        <h3 id="modal-guest-title" class="text-lg font-semibold text-ink">Tambah Tamu Undangan</h3>
         <button type="button" data-close-modal="modal-guest" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form id="form-guest" class="space-y-3.5">
+        <input id="g-id" type="hidden" />
         <div>
           <label class="block text-xs font-medium text-muted mb-1">Nama Tamu / Keluarga</label>
           <input id="g-name" type="text" required placeholder="Contoh: Kel. Bapak Hendra" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
@@ -1382,12 +1383,13 @@
   <div id="modal-task" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-semibold text-ink">Tambah Tugas Checklist</h3>
+        <h3 id="modal-task-title" class="text-lg font-semibold text-ink">Tambah Tugas Checklist</h3>
         <button type="button" data-close-modal="modal-task" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form id="form-task" class="space-y-3.5">
+        <input id="t-id" type="hidden" />
         <div>
           <label class="block text-xs font-medium text-muted mb-1">Nama Tugas</label>
           <input id="t-title" type="text" required placeholder="Contoh: Fitting kebaya & beskap final" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
@@ -1424,12 +1426,13 @@
   <div id="modal-rundown" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-semibold text-ink">Tambah Sesi Rundown</h3>
+        <h3 id="modal-rundown-title" class="text-lg font-semibold text-ink">Tambah Sesi Rundown</h3>
         <button type="button" data-close-modal="modal-rundown" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form id="form-rundown" class="space-y-3.5">
+        <input id="r-id" type="hidden" />
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-medium text-muted mb-1">Waktu Mulai</label>
@@ -1460,12 +1463,14 @@
   <div id="modal-kua" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-semibold text-ink">Tambah Syarat Administrasi KUA</h3>
+        <h3 id="modal-kua-title" class="text-lg font-semibold text-ink">Tambah Syarat Administrasi KUA</h3>
         <button type="button" data-close-modal="modal-kua" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form id="form-kua" class="space-y-3.5">
+        <input id="k-id" type="hidden" />
+        <input id="k-orig-side" type="hidden" />
         <div>
           <label class="block text-xs font-medium text-muted mb-1">Untuk Calon Pengantin</label>
           <select id="k-side" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30">
@@ -1489,12 +1494,14 @@
   <div id="modal-seserahan" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-semibold text-ink">Tambah Item Seserahan / Mahar</h3>
+        <h3 id="modal-seserahan-title" class="text-lg font-semibold text-ink">Tambah Item Seserahan / Mahar</h3>
         <button type="button" data-close-modal="modal-seserahan" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form id="form-seserahan" class="space-y-3.5">
+        <input id="s-id" type="hidden" />
+        <input id="s-orig-list" type="hidden" />
         <div>
           <label class="block text-xs font-medium text-muted mb-1">Jenis Daftar</label>
           <select id="s-type" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30">
@@ -1580,6 +1587,7 @@
         </button>
       </div>
       <form id="form-journey-item" class="space-y-3.5">
+        <input id="jt-id" type="hidden" />
         <div>
           <label class="block text-xs font-medium text-muted mb-1">Kebutuhan / Agenda</label>
           <input id="jt-title" type="text" required placeholder="Contoh: Sewa Villa / Cincin Tunangan / MUA" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
@@ -1603,13 +1611,11 @@
             <label class="block text-xs font-medium text-muted mb-1">Estimasi Biaya (Rp)</label>
             <input id="jt-cost" type="number" min="0" step="100000" required value="0" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
           </div>
-          <div>
-            <label class="block text-xs font-medium text-muted mb-1">Status</label>
-            <select id="jt-status" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30">
-              <option value="Belum">Belum</option>
-              <option value="Proses">Proses</option>
-              <option value="Selesai">Selesai</option>
-            </select>
+          <div class="flex items-end pb-2">
+            <label class="inline-flex items-center gap-2 text-sm font-medium text-ink cursor-pointer">
+              <input id="jt-status" type="checkbox" class="w-4 h-4 accent-sage rounded cursor-pointer" />
+              <span>Sudah Selesai</span>
+            </label>
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
@@ -2524,10 +2530,15 @@
                 <option value="Lunas" ${b.status === 'Lunas' ? 'selected' : ''}>Lunas</option>
               </select>
             </td>
-            <td class="py-3.5 px-4 text-right">
-              <button type="button" data-delete-budget="${escapeHtml(b.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus item">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-edit-budget="${escapeHtml(b.id)}" class="p-1.5 rounded-lg text-muted hover:text-rosewood hover:bg-ivory transition" title="Ubah item">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-delete-budget="${escapeHtml(b.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus item">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
             </td>
           </tr>
         `;
@@ -2573,10 +2584,15 @@
                 <option value="Tidak Hadir" ${g.rsvp === 'Tidak Hadir' ? 'selected' : ''}>Tidak Hadir</option>
               </select>
             </td>
-            <td class="py-3.5 px-4 text-right">
-              <button type="button" data-delete-guest="${escapeHtml(g.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus tamu">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-edit-guest="${escapeHtml(g.id)}" class="p-1.5 rounded-lg text-muted hover:text-rosewood hover:bg-ivory transition" title="Ubah tamu">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-delete-guest="${escapeHtml(g.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus tamu">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
             </td>
           </tr>
         `;
@@ -2684,9 +2700,14 @@
               </div>
             </div>
           </label>
-          <button type="button" data-delete-task="${escapeHtml(t.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition shrink-0" title="Hapus tugas">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
+          <div class="inline-flex items-center gap-1 shrink-0">
+            <button type="button" data-edit-task="${escapeHtml(t.id)}" class="p-1.5 rounded-lg text-muted hover:text-rosewood hover:bg-ivory transition" title="Ubah tugas">
+              <i data-lucide="pencil" class="w-4 h-4"></i>
+            </button>
+            <button type="button" data-delete-task="${escapeHtml(t.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus tugas">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
       `).join('');
     }
@@ -2713,9 +2734,14 @@
               <p class="text-xs text-muted mt-1">Lokasi: ${escapeHtml(r.location)} • PIC: ${escapeHtml(r.pic)}</p>
             </div>
           </div>
-          <button type="button" data-delete-rundown="${escapeHtml(r.id)}" class="self-end sm:self-center p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus sesi">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
+          <div class="self-end sm:self-center inline-flex items-center gap-1 shrink-0">
+            <button type="button" data-edit-rundown="${escapeHtml(r.id)}" class="p-1.5 rounded-lg text-muted hover:text-rosewood hover:bg-white transition" title="Ubah sesi">
+              <i data-lucide="pencil" class="w-4 h-4"></i>
+            </button>
+            <button type="button" data-delete-rundown="${escapeHtml(r.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus sesi">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
         </div>
       `).join('');
     }
@@ -2744,10 +2770,15 @@
           <td class="py-3 px-4 text-center">
             <input type="checkbox" data-toggle-kua-side="${side}" data-toggle-kua-id="${escapeHtml(item.id)}" ${item.done ? 'checked' : ''} aria-label="Status ${escapeHtml(item.title)}" class="w-4 h-4 accent-sage rounded cursor-pointer align-middle" />
           </td>
-          <td class="py-3 px-4 text-right">
-            <button type="button" data-delete-kua-side="${side}" data-delete-kua-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus syarat">
-              <i data-lucide="trash-2" class="w-4 h-4"></i>
-            </button>
+          <td class="py-3 px-4 text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-1">
+              <button type="button" data-edit-kua-side="${side}" data-edit-kua-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-muted hover:text-rosewood hover:bg-ivory transition" title="Ubah syarat">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button type="button" data-delete-kua-side="${side}" data-delete-kua-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus syarat">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
           </td>
         </tr>
       `).join('');
@@ -2847,10 +2878,15 @@
                 <option value="Sudah Dihias" ${item.status === 'Sudah Dihias' ? 'selected' : ''}>Sudah Dihias</option>
               </select>
             </td>
-            <td class="py-3 px-4 text-right">
-              <button type="button" data-delete-seserahan-list="${listKey}" data-delete-seserahan-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus item">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-edit-seserahan-list="${listKey}" data-edit-seserahan-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-muted hover:text-rosewood hover:bg-ivory transition" title="Ubah item">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-delete-seserahan-list="${listKey}" data-delete-seserahan-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus item">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
             </td>
           </tr>
         `;
@@ -2971,7 +3007,12 @@
       const filter = document.getElementById('filter-journey-status').value;
       const filtered = allItems
         .map((item, idx) => ({ ...item, num: idx + 1 }))
-        .filter(item => filter === 'all' || item.status === filter);
+        .filter(item => {
+          const isDone = item.status === 'Selesai';
+          if (filter === 'Selesai') return isDone;
+          if (filter === 'Belum') return !isDone;
+          return true;
+        });
 
       document.getElementById('journey-table-count').textContent = `${filtered.length} item`;
       const tbody = document.getElementById('journey-tbody');
@@ -3022,16 +3063,17 @@
             <td class="py-3 px-4 text-center">${contactCell}</td>
             <td class="py-3 px-4 text-right font-semibold text-ink">${formatRupiah(item.cost)}</td>
             <td class="py-3 px-4 text-center">
-              <select data-journey-status="${escapeHtml(item.id)}" class="text-xs font-semibold px-2.5 py-1 rounded-full border-0 cursor-pointer ${badgeStyle}">
-                <option value="Belum" ${item.status === 'Belum' ? 'selected' : ''}>Belum</option>
-                <option value="Proses" ${item.status === 'Proses' ? 'selected' : ''}>Proses</option>
-                <option value="Selesai" ${item.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
-              </select>
+              <input type="checkbox" data-toggle-journey-id="${escapeHtml(item.id)}" ${item.status === 'Selesai' ? 'checked' : ''} aria-label="Status ${escapeHtml(item.title)}" class="w-4 h-4 accent-sage rounded cursor-pointer align-middle" />
             </td>
-            <td class="py-3 px-4 text-right">
-              <button type="button" data-delete-journey-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus item">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
+            <td class="py-3 px-4 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button type="button" data-edit-journey-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-muted hover:text-rosewood hover:bg-ivory transition" title="Ubah item">
+                  <i data-lucide="pencil" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-delete-journey-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus item">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              </div>
             </td>
           </tr>
         `;
@@ -3194,16 +3236,46 @@
         openModal('modal-ceiling');
       });
 
-      document.getElementById('btn-open-budget-modal').addEventListener('click', () => openModal('modal-budget'));
-      document.getElementById('btn-open-guest-modal').addEventListener('click', () => openModal('modal-guest'));
+      document.getElementById('btn-open-budget-modal').addEventListener('click', () => {
+        document.getElementById('form-budget').reset();
+        document.getElementById('b-id').value = '';
+        document.getElementById('modal-budget-title').textContent = 'Tambah Item Anggaran';
+        openModal('modal-budget');
+      });
+      document.getElementById('btn-open-guest-modal').addEventListener('click', () => {
+        document.getElementById('form-guest').reset();
+        document.getElementById('g-id').value = '';
+        document.getElementById('modal-guest-title').textContent = 'Tambah Tamu Undangan';
+        openModal('modal-guest');
+      });
       document.getElementById('btn-open-vendor-modal').addEventListener('click', () => openModal('modal-vendor'));
       document.getElementById('btn-open-task-modal').addEventListener('click', () => {
+        document.getElementById('form-task').reset();
+        document.getElementById('t-id').value = '';
+        document.getElementById('modal-task-title').textContent = 'Tambah Tugas Checklist';
         document.getElementById('t-due').value = state.info.date;
         openModal('modal-task');
       });
-      document.getElementById('btn-open-rundown-modal').addEventListener('click', () => openModal('modal-rundown'));
-      document.getElementById('btn-open-kua-modal').addEventListener('click', () => openModal('modal-kua'));
-      document.getElementById('btn-open-seserahan-modal').addEventListener('click', () => openModal('modal-seserahan'));
+      document.getElementById('btn-open-rundown-modal').addEventListener('click', () => {
+        document.getElementById('form-rundown').reset();
+        document.getElementById('r-id').value = '';
+        document.getElementById('modal-rundown-title').textContent = 'Tambah Sesi Rundown';
+        openModal('modal-rundown');
+      });
+      document.getElementById('btn-open-kua-modal').addEventListener('click', () => {
+        document.getElementById('form-kua').reset();
+        document.getElementById('k-id').value = '';
+        document.getElementById('k-orig-side').value = '';
+        document.getElementById('modal-kua-title').textContent = 'Tambah Syarat Administrasi KUA';
+        openModal('modal-kua');
+      });
+      document.getElementById('btn-open-seserahan-modal').addEventListener('click', () => {
+        document.getElementById('form-seserahan').reset();
+        document.getElementById('s-id').value = '';
+        document.getElementById('s-orig-list').value = '';
+        document.getElementById('modal-seserahan-title').textContent = 'Tambah Item Seserahan / Mahar';
+        openModal('modal-seserahan');
+      });
 
       // Delegated jump to phase (Lamaran, Prewedding, Honeymoon) from Overview cards
 
@@ -3220,6 +3292,8 @@
 
       document.getElementById('btn-open-journey-item-modal').addEventListener('click', () => {
         const meta = JOURNEY_META[activeJourneySub];
+        document.getElementById('form-journey-item').reset();
+        document.getElementById('jt-id').value = '';
         document.getElementById('journey-item-modal-title').textContent = `Tambah Kebutuhan ${meta.label}`;
         openModal('modal-journey-item');
       });
@@ -3320,36 +3394,50 @@
 
       document.getElementById('form-budget').addEventListener('submit', e => {
         e.preventDefault();
-        state.budget.unshift({
-          id: 'b_' + Date.now(),
+        const editId = document.getElementById('b-id').value;
+        const payload = {
           item: document.getElementById('b-item').value.trim(),
           category: document.getElementById('b-category').value,
           estimated: Number(document.getElementById('b-estimated').value) || 0,
           actual: Number(document.getElementById('b-actual').value) || 0,
           status: document.getElementById('b-status').value
-        });
+        };
+        if (editId) {
+          const existing = state.budget.find(b => b.id === editId);
+          if (existing) Object.assign(existing, payload);
+        } else {
+          state.budget.unshift({ id: 'b_' + Date.now(), ...payload });
+        }
         saveState();
         renderAll();
         e.target.reset();
+        document.getElementById('b-id').value = '';
         closeModal('modal-budget');
-        showToast('Item anggaran ditambahkan.');
+        showToast(editId ? 'Item anggaran diperbarui.' : 'Item anggaran ditambahkan.');
       });
 
       document.getElementById('form-guest').addEventListener('submit', e => {
         e.preventDefault();
-        state.guests.unshift({
-          id: 'g_' + Date.now(),
+        const editId = document.getElementById('g-id').value;
+        const payload = {
           name: document.getElementById('g-name').value.trim(),
           group: document.getElementById('g-group').value,
           pax: Math.max(1, Number(document.getElementById('g-pax').value) || 1),
           table: document.getElementById('g-table').value.trim() || '-',
           rsvp: document.getElementById('g-rsvp').value
-        });
+        };
+        if (editId) {
+          const existing = state.guests.find(g => g.id === editId);
+          if (existing) Object.assign(existing, payload);
+        } else {
+          state.guests.unshift({ id: 'g_' + Date.now(), ...payload });
+        }
         saveState();
         renderAll();
         e.target.reset();
+        document.getElementById('g-id').value = '';
         closeModal('modal-guest');
-        showToast('Tamu undangan ditambahkan.');
+        showToast(editId ? 'Data tamu diperbarui.' : 'Tamu undangan ditambahkan.');
       });
 
       document.getElementById('form-vendor').addEventListener('submit', e => {
@@ -3401,73 +3489,113 @@
 
       document.getElementById('form-task').addEventListener('submit', e => {
         e.preventDefault();
-        state.tasks.unshift({
-          id: 't_' + Date.now(),
+        const editId = document.getElementById('t-id').value;
+        const payload = {
           title: document.getElementById('t-title').value.trim(),
           phase: document.getElementById('t-phase').value,
           pic: document.getElementById('t-pic').value.trim(),
-          due: document.getElementById('t-due').value,
-          done: false
-        });
+          due: document.getElementById('t-due').value
+        };
+        if (editId) {
+          const existing = state.tasks.find(t => t.id === editId);
+          if (existing) Object.assign(existing, payload);
+        } else {
+          state.tasks.unshift({ id: 't_' + Date.now(), ...payload, done: false });
+        }
         saveState();
         renderAll();
         e.target.reset();
+        document.getElementById('t-id').value = '';
         closeModal('modal-task');
-        showToast('Tugas checklist ditambahkan.');
+        showToast(editId ? 'Tugas checklist diperbarui.' : 'Tugas checklist ditambahkan.');
       });
 
       document.getElementById('form-rundown').addEventListener('submit', e => {
         e.preventDefault();
-        state.rundown.push({
-          id: 'r_' + Date.now(),
+        const editId = document.getElementById('r-id').value;
+        const payload = {
           time: document.getElementById('r-time').value,
           title: document.getElementById('r-title').value.trim(),
           location: document.getElementById('r-location').value.trim(),
-          pic: document.getElementById('r-pic').value.trim(),
-          done: false
-        });
+          pic: document.getElementById('r-pic').value.trim()
+        };
+        if (editId) {
+          const existing = state.rundown.find(r => r.id === editId);
+          if (existing) Object.assign(existing, payload);
+        } else {
+          state.rundown.push({ id: 'r_' + Date.now(), ...payload, done: false });
+        }
         saveState();
         renderAll();
         e.target.reset();
+        document.getElementById('r-id').value = '';
         closeModal('modal-rundown');
-        showToast('Sesi rundown ditambahkan.');
+        showToast(editId ? 'Sesi rundown diperbarui.' : 'Sesi rundown ditambahkan.');
       });
 
       document.getElementById('form-kua').addEventListener('submit', e => {
         e.preventDefault();
+        const editId = document.getElementById('k-id').value;
+        const origSide = document.getElementById('k-orig-side').value;
         const side = document.getElementById('k-side').value;
         const title = document.getElementById('k-title').value.trim();
         if (!state.kua) state.kua = { wanita: [], pria: [] };
-        state.kua[side].push({
-          id: 'k_' + side[0] + '_' + Date.now(),
-          title,
-          done: false
-        });
+        if (editId && origSide && Array.isArray(state.kua[origSide])) {
+          const idx = state.kua[origSide].findIndex(k => k.id === editId);
+          if (idx !== -1) {
+            const existing = state.kua[origSide][idx];
+            existing.title = title;
+            if (origSide !== side) {
+              state.kua[origSide].splice(idx, 1);
+              state.kua[side].push(existing);
+            }
+          }
+        } else {
+          state.kua[side].push({ id: 'k_' + side[0] + '_' + Date.now(), title, done: false });
+        }
         saveState();
         renderAll();
         e.target.reset();
+        document.getElementById('k-id').value = '';
+        document.getElementById('k-orig-side').value = '';
         closeModal('modal-kua');
-        showToast('Syarat administrasi KUA ditambahkan.');
+        showToast(editId ? 'Syarat KUA diperbarui.' : 'Syarat administrasi KUA ditambahkan.');
       });
 
       document.getElementById('form-seserahan').addEventListener('submit', e => {
         e.preventDefault();
+        const editId = document.getElementById('s-id').value;
+        const origList = document.getElementById('s-orig-list').value;
         const type = document.getElementById('s-type').value;
         const listKey = type === 'mahar' ? 'mahar' : 'hantaran';
         if (!state.seserahan) state.seserahan = { mahar: [], hantaran: [] };
-        state.seserahan[listKey].push({
-          id: listKey[0] + '_' + Date.now(),
+        const payload = {
           name: document.getElementById('s-name').value.trim(),
           detail: document.getElementById('s-detail').value.trim(),
           cost: Number(document.getElementById('s-cost').value) || 0,
           status: document.getElementById('s-status').value,
           buyUrl: document.getElementById('s-url').value.trim()
-        });
+        };
+        if (editId && origList && Array.isArray(state.seserahan[origList])) {
+          const idx = state.seserahan[origList].findIndex(s => s.id === editId);
+          if (idx !== -1) {
+            const existing = state.seserahan[origList][idx];
+            Object.assign(existing, payload);
+            if (origList !== listKey) {
+              state.seserahan[origList].splice(idx, 1);
+              state.seserahan[listKey].push(existing);
+            }
+          }
+        } else {
+          state.seserahan[listKey].push({ id: listKey[0] + '_' + Date.now(), ...payload });
+        }
         saveState();
         renderAll();
         e.target.reset();
+        document.getElementById('s-id').value = '';
+        document.getElementById('s-orig-list').value = '';
         closeModal('modal-seserahan');
-        showToast(listKey === 'mahar' ? 'Item mahar ditambahkan.' : 'Item seserahan ditambahkan.');
+        showToast(editId ? 'Item berhasil diperbarui.' : (listKey === 'mahar' ? 'Item mahar ditambahkan.' : 'Item seserahan ditambahkan.'));
       });
 
       document.getElementById('form-buy-link').addEventListener('submit', e => {
@@ -3504,20 +3632,27 @@
         e.preventDefault();
         const sec = state.journey[activeJourneySub];
         if (!Array.isArray(sec.items)) sec.items = [];
-        sec.items.push({
-          id: activeJourneySub.slice(0, 2) + '_' + Date.now(),
+        const editId = document.getElementById('jt-id').value;
+        const payload = {
           title: document.getElementById('jt-title').value.trim(),
           detail: document.getElementById('jt-detail').value.trim(),
           vendor: document.getElementById('jt-vendor').value.trim(),
           contactOrLink: document.getElementById('jt-contact').value.trim(),
           cost: Number(document.getElementById('jt-cost').value) || 0,
-          status: document.getElementById('jt-status').value
-        });
+          status: document.getElementById('jt-status').checked ? 'Selesai' : 'Belum' 
+        };
+        if (editId) {
+          const existing = sec.items.find(i => i.id === editId);
+          if (existing) Object.assign(existing, payload);
+        } else {
+          sec.items.push({ id: activeJourneySub.slice(0, 2) + '_' + Date.now(), ...payload });
+        }
         saveState();
         renderAll();
         e.target.reset();
+        document.getElementById('jt-id').value = '';
         closeModal('modal-journey-item');
-        showToast(`Item ${JOURNEY_META[activeJourneySub].label} ditambahkan.`);
+        showToast(editId ? `Item ${JOURNEY_META[activeJourneySub].label} diperbarui.` : `Item ${JOURNEY_META[activeJourneySub].label} ditambahkan.`);
       });
 
       document.getElementById('form-journey-contact').addEventListener('submit', e => {
@@ -3610,14 +3745,13 @@
           return;
         }
 
-        const journeyStatusId = e.target.getAttribute('data-journey-status');
-        if (journeyStatusId && state.journey && state.journey[activeJourneySub]) {
-          const item = state.journey[activeJourneySub].items.find(i => i.id === journeyStatusId);
+        const journeyToggleId = e.target.getAttribute('data-toggle-journey-id');
+        if (journeyToggleId && state.journey && state.journey[activeJourneySub]) {
+          const item = state.journey[activeJourneySub].items.find(i => i.id === journeyToggleId);
           if (item) {
-            item.status = e.target.value;
+            item.status = e.target.checked ? 'Selesai' : 'Belum';
             saveState();
             renderAll();
-            showToast('Status diperbarui.');
           }
           return;
         }
@@ -3703,6 +3837,131 @@
       });
 
       document.body.addEventListener('click', e => {
+        const editBudget = e.target.closest('[data-edit-budget]');
+        if (editBudget) {
+          const id = editBudget.getAttribute('data-edit-budget');
+          const b = state.budget.find(x => x.id === id);
+          if (b) {
+            document.getElementById('b-id').value = b.id;
+            document.getElementById('modal-budget-title').textContent = 'Ubah Item Anggaran';
+            document.getElementById('b-item').value = b.item || '';
+            document.getElementById('b-category').value = b.category || 'Venue';
+            document.getElementById('b-estimated').value = Number(b.estimated) || 0;
+            document.getElementById('b-actual').value = Number(b.actual) || 0;
+            document.getElementById('b-status').value = b.status || 'Belum Bayar';
+            openModal('modal-budget');
+          }
+          return;
+        }
+
+        const editGuest = e.target.closest('[data-edit-guest]');
+        if (editGuest) {
+          const id = editGuest.getAttribute('data-edit-guest');
+          const g = state.guests.find(x => x.id === id);
+          if (g) {
+            document.getElementById('g-id').value = g.id;
+            document.getElementById('modal-guest-title').textContent = 'Ubah Data Tamu';
+            document.getElementById('g-name').value = g.name || '';
+            document.getElementById('g-group').value = g.group || 'Teman & Kolega';
+            document.getElementById('g-pax').value = Number(g.pax) || 1;
+            document.getElementById('g-table').value = g.table || '';
+            document.getElementById('g-rsvp').value = g.rsvp || 'Menunggu';
+            openModal('modal-guest');
+          }
+          return;
+        }
+
+        const editTask = e.target.closest('[data-edit-task]');
+        if (editTask) {
+          const id = editTask.getAttribute('data-edit-task');
+          const t = state.tasks.find(x => x.id === id);
+          if (t) {
+            document.getElementById('t-id').value = t.id;
+            document.getElementById('modal-task-title').textContent = 'Ubah Tugas Checklist';
+            document.getElementById('t-title').value = t.title || '';
+            document.getElementById('t-phase').value = t.phase || 'H-1 Bulan';
+            document.getElementById('t-pic').value = t.pic || '';
+            document.getElementById('t-due').value = t.due || '';
+            openModal('modal-task');
+          }
+          return;
+        }
+
+        const editRundown = e.target.closest('[data-edit-rundown]');
+        if (editRundown) {
+          const id = editRundown.getAttribute('data-edit-rundown');
+          const r = state.rundown.find(x => x.id === id);
+          if (r) {
+            document.getElementById('r-id').value = r.id;
+            document.getElementById('modal-rundown-title').textContent = 'Ubah Sesi Rundown';
+            document.getElementById('r-time').value = r.time || '10:00';
+            document.getElementById('r-title').value = r.title || '';
+            document.getElementById('r-location').value = r.location || '';
+            document.getElementById('r-pic').value = r.pic || '';
+            openModal('modal-rundown');
+          }
+          return;
+        }
+
+        const editKua = e.target.closest('[data-edit-kua-id]');
+        if (editKua) {
+          const side = editKua.getAttribute('data-edit-kua-side');
+          const id = editKua.getAttribute('data-edit-kua-id');
+          if (state.kua && Array.isArray(state.kua[side])) {
+            const k = state.kua[side].find(x => x.id === id);
+            if (k) {
+              document.getElementById('k-id').value = k.id;
+              document.getElementById('k-orig-side').value = side;
+              document.getElementById('modal-kua-title').textContent = 'Ubah Syarat Administrasi KUA';
+              document.getElementById('k-side').value = side;
+              document.getElementById('k-title').value = k.title || '';
+              openModal('modal-kua');
+            }
+          }
+          return;
+        }
+
+        const editSes = e.target.closest('[data-edit-seserahan-id]');
+        if (editSes) {
+          const listKey = editSes.getAttribute('data-edit-seserahan-list');
+          const id = editSes.getAttribute('data-edit-seserahan-id');
+          if (state.seserahan && Array.isArray(state.seserahan[listKey])) {
+            const s = state.seserahan[listKey].find(x => x.id === id);
+            if (s) {
+              document.getElementById('s-id').value = s.id;
+              document.getElementById('s-orig-list').value = listKey;
+              document.getElementById('modal-seserahan-title').textContent = 'Ubah Item Seserahan / Mahar';
+              document.getElementById('s-type').value = listKey === 'mahar' ? 'mahar' : 'seserahan';
+              document.getElementById('s-name').value = s.name || '';
+              document.getElementById('s-detail').value = s.detail || '';
+              document.getElementById('s-cost').value = Number(s.cost) || 0;
+              document.getElementById('s-status').value = s.status || 'Belum Dibeli';
+              document.getElementById('s-url').value = s.buyUrl || '';
+              openModal('modal-seserahan');
+            }
+          }
+          return;
+        }
+
+        const editJourney = e.target.closest('[data-edit-journey-id]');
+        if (editJourney && state.journey && state.journey[activeJourneySub]) {
+          const id = editJourney.getAttribute('data-edit-journey-id');
+          const item = state.journey[activeJourneySub].items.find(x => x.id === id);
+          if (item) {
+            const meta = JOURNEY_META[activeJourneySub];
+            document.getElementById('jt-id').value = item.id;
+            document.getElementById('journey-item-modal-title').textContent = `Ubah Kebutuhan ${meta.label}`;
+            document.getElementById('jt-title').value = item.title || '';
+            document.getElementById('jt-detail').value = item.detail || '';
+            document.getElementById('jt-vendor').value = item.vendor || '';
+            document.getElementById('jt-contact').value = item.contactOrLink || '';
+            document.getElementById('jt-cost').value = Number(item.cost) || 0;
+            document.getElementById('jt-status').checked = item.status === 'Selesai';
+            openModal('modal-journey-item');
+          }
+          return;
+        }
+
         const delBudget = e.target.closest('[data-delete-budget]');
         if (delBudget) {
           const id = delBudget.getAttribute('data-delete-budget');

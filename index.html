@@ -172,13 +172,13 @@
       </div>
     </section>
 
-    <!-- KPI Summary Cards -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- Budget KPI -->
+    <!-- KPI Summary Cards (Gabungan 4 Tahap: Lamaran, Prewedding, Menikah, Honeymoon) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <!-- Budget KPI (Combined 4 Tabs) -->
       <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between gap-3">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <p class="text-xs font-medium text-muted">Anggaran Terpakai</p>
+            <p class="text-xs font-medium text-muted">Anggaran Terpakai (4 Tahap)</p>
             <p id="kpi-budget-spent" class="text-xl font-bold text-ink mt-1">Rp 0</p>
           </div>
           <div class="w-10 h-10 rounded-xl bg-rosewood/10 text-rosewood flex items-center justify-center shrink-0">
@@ -196,33 +196,11 @@
         </div>
       </div>
 
-      <!-- Guest KPI -->
+      <!-- Checklist KPI (Combined 4 Tabs) -->
       <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between gap-3">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <p class="text-xs font-medium text-muted">Tamu Terkonfirmasi</p>
-            <p id="kpi-guest-confirmed" class="text-xl font-bold text-ink mt-1">0 pax</p>
-          </div>
-          <div class="w-10 h-10 rounded-xl bg-sageLight text-sage flex items-center justify-center shrink-0">
-            <i data-lucide="users" class="w-5 h-5"></i>
-          </div>
-        </div>
-        <div>
-          <div class="flex justify-between text-xs text-muted mb-1.5">
-            <span id="kpi-guest-sub">0 undangan • 0 menunggu</span>
-            <span id="kpi-guest-pct" class="font-semibold text-sage">0%</span>
-          </div>
-          <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
-            <div id="kpi-guest-bar" class="h-full bg-sage rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Checklist KPI -->
-      <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between gap-3">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <p class="text-xs font-medium text-muted">Progres Checklist</p>
+            <p class="text-xs font-medium text-muted">Progres Checklist (4 Tahap)</p>
             <p id="kpi-task-done" class="text-xl font-bold text-ink mt-1">0 / 0</p>
           </div>
           <div class="w-10 h-10 rounded-xl bg-amber-50 text-gold flex items-center justify-center shrink-0">
@@ -240,11 +218,11 @@
         </div>
       </div>
 
-      <!-- Vendor KPI -->
+      <!-- Vendor KPI (Combined 4 Tabs) -->
       <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm flex flex-col justify-between gap-3">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <p class="text-xs font-medium text-muted">Vendor Terkonfirmasi</p>
+            <p class="text-xs font-medium text-muted">Vendor Terkonfirmasi (4 Tahap)</p>
             <p id="kpi-vendor-booked" class="text-xl font-bold text-ink mt-1">0 / 0</p>
           </div>
           <div class="w-10 h-10 rounded-xl bg-stone-100 text-ink flex items-center justify-center shrink-0">
@@ -253,7 +231,7 @@
         </div>
         <div>
           <div class="flex justify-between text-xs text-muted mb-1.5">
-            <span id="kpi-vendor-sub">0 lunas • 0 DP</span>
+            <span id="kpi-vendor-sub">0 lunas/selesai • 0 DP/proses</span>
             <span id="kpi-vendor-pct" class="font-semibold text-ink">0%</span>
           </div>
           <div class="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
@@ -263,41 +241,63 @@
       </div>
     </section>
 
-    <!-- Navigation Tabs -->
-    <nav class="bg-white p-1.5 rounded-2xl border border-stone-200/80 shadow-sm flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="Navigasi Dasbor">
-      <button type="button" data-tab="overview" class="tab-btn active shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ink transition">
-        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-        <span>Ringkasan</span>
+    <!-- Primary 4-Tab Phase Navigation -->
+    <nav class="bg-white p-1.5 rounded-2xl border border-stone-200/80 shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-1.5" aria-label="Navigasi Tahap Pernikahan">
+      <button type="button" data-phase="lamaran" class="phase-btn inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-muted hover:text-ink hover:bg-ivory transition">
+        <i data-lucide="gem" class="w-4 h-4"></i>
+        <span>Engagement</span>
       </button>
-      <button type="button" data-tab="budget" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ink transition">
-        <i data-lucide="receipt" class="w-4 h-4"></i>
-        <span>Anggaran</span>
+      <button type="button" data-phase="prewedding" class="phase-btn inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-muted hover:text-ink hover:bg-ivory transition">
+        <i data-lucide="camera" class="w-4 h-4"></i>
+        <span>Pre-wedding</span>
       </button>
-      <button type="button" data-tab="guests" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ink transition">
-        <i data-lucide="users" class="w-4 h-4"></i>
-        <span>Daftar Tamu</span>
+      <button type="button" data-phase="menikah" class="phase-btn active inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-rosewood text-white shadow-sm transition">
+        <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+        <span>Marriage</span>
       </button>
-      <button type="button" data-tab="vendors" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ink transition">
-        <i data-lucide="store" class="w-4 h-4"></i>
-        <span>Vendor</span>
-      </button>
-      <button type="button" data-tab="checklist" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ink transition">
-        <i data-lucide="list-checks" class="w-4 h-4"></i>
-        <span>Checklist</span>
-      </button>
-      <button type="button" data-tab="rundown" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ink transition">
-        <i data-lucide="clock" class="w-4 h-4"></i>
-        <span>Rundown Hari H</span>
-      </button>
-      <button type="button" data-tab="kua" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ink transition">
-        <i data-lucide="file-check-2" class="w-4 h-4"></i>
-        <span>Administrasi KUA</span>
-      </button>
-      <button type="button" data-tab="seserahan" class="tab-btn shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium text-muted hover:text-ink transition">
-        <i data-lucide="gift" class="w-4 h-4"></i>
-        <span>Seserahan &amp; Mahar</span>
+      <button type="button" data-phase="honeymoon" class="phase-btn inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-muted hover:text-ink hover:bg-ivory transition">
+        <i data-lucide="plane" class="w-4 h-4"></i>
+        <span>Honeymoon</span>
       </button>
     </nav>
+
+    <!-- PHASE: MENIKAH WRAPPER -->
+    <div id="phase-menikah" class="space-y-6">
+      <!-- Sub-Navigation Tabs inside Menikah -->
+      <div class="bg-white/90 p-1.5 rounded-2xl border border-stone-200/80 shadow-xs flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="Sub-menu Marriage">
+        <button type="button" data-tab="overview" class="tab-btn active shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Ringkasan</span>
+        </button>
+        <button type="button" data-tab="budget" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition">
+          <i data-lucide="receipt" class="w-4 h-4"></i>
+          <span>Anggaran</span>
+        </button>
+        <button type="button" data-tab="guests" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Daftar Tamu</span>
+        </button>
+        <button type="button" data-tab="vendors" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition">
+          <i data-lucide="store" class="w-4 h-4"></i>
+          <span>Vendor</span>
+        </button>
+        <button type="button" data-tab="checklist" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition">
+          <i data-lucide="list-checks" class="w-4 h-4"></i>
+          <span>Checklist</span>
+        </button>
+        <button type="button" data-tab="rundown" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition">
+          <i data-lucide="clock" class="w-4 h-4"></i>
+          <span>Rundown Hari H</span>
+        </button>
+        <button type="button" data-tab="kua" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition">
+          <i data-lucide="file-check-2" class="w-4 h-4"></i>
+          <span>Administrasi KUA</span>
+        </button>
+        <button type="button" data-tab="seserahan" class="tab-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition">
+          <i data-lucide="gift" class="w-4 h-4"></i>
+          <span>Seserahan &amp; Mahar</span>
+        </button>
+      </div>
 
     <!-- TAB 1: RINGKASAN (OVERVIEW) -->
     <section id="panel-overview" class="tab-panel space-y-6">
@@ -379,6 +379,18 @@
           <button type="button" data-jump-tab="seserahan" class="text-xs font-medium text-rosewood hover:underline self-start sm:self-auto">Kelola Seserahan &amp; Mahar &rarr;</button>
         </div>
         <div id="overview-seserahan-summary" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Overview Lamaran, Prewedding & Honeymoon Summary -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-semibold text-ink">Engagement, Pre-wedding &amp; Honeymoon</h3>
+            <p class="text-xs text-muted">Progres persiapan rangkaian pra-nikah dan rencana bulan madu</p>
+          </div>
+          <button type="button" data-jump-phase="lamaran" class="text-xs font-medium text-rosewood hover:underline self-start sm:self-auto">Buka Tab Engagement &rarr;</button>
+        </div>
+        <div id="overview-journey-summary" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
       </div>
     </section>
 
@@ -757,6 +769,86 @@
       </div>
     </section>
 
+    </div><!-- END PHASE: MENIKAH WRAPPER -->
+
+    <!-- PHASE PANELS: LAMARAN / PREWEDDING / HONEYMOON -->
+    <section id="panel-journey" class="hidden space-y-5">
+
+      <!-- Active Sub-Section Detail Header -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-stone-200/80 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h3 id="journey-active-title" class="text-base sm:text-lg font-semibold text-ink">Persiapan Engagement</h3>
+              <button id="btn-edit-journey-info" type="button" class="text-xs px-2.5 py-1 rounded-md bg-cream text-ink hover:bg-stone-200 transition font-medium">Edit Info</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+              <span id="journey-active-date">Jadwal: -</span>
+              <span id="journey-active-location">Lokasi: -</span>
+              <span id="journey-active-theme">Konsep: -</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <select id="filter-journey-status" class="px-3 py-2 rounded-lg border border-stone-200 text-sm bg-ivory focus:outline-none focus:ring-2 focus:ring-rosewood/30">
+              <option value="all">Semua Status</option>
+              <option value="Belum">Belum</option>
+              <option value="Proses">Proses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+            <button id="btn-open-journey-item-modal" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rosewood hover:bg-rosewoodDark text-white text-sm font-medium shadow-sm transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Tambah Kebutuhan</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+          <div class="p-3.5 rounded-xl bg-[#FBF4EF] border border-[#EEDBD0]">
+            <div class="flex items-center justify-between text-xs font-semibold text-ink mb-1.5">
+              <span>Progres Selesai</span>
+              <span id="journey-progress-text" class="text-rosewood">0%</span>
+            </div>
+            <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+              <div id="journey-progress-bar" class="h-full bg-rosewood rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-ivory border border-stone-200/80 flex flex-col justify-center">
+            <span class="text-xs text-muted">Target Anggaran</span>
+            <span id="journey-target-budget" class="text-base font-bold text-ink mt-0.5">Rp 0</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-ivory border border-stone-200/80 flex flex-col justify-center">
+            <span class="text-xs text-muted">Total Estimasi Item</span>
+            <span id="journey-items-total" class="text-base font-bold text-sage mt-0.5">Rp 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Sub-Section Table -->
+      <div class="bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden">
+        <div class="bg-[#F6E4D8] px-4 py-3 border-b border-stone-200/80 flex items-center justify-between">
+          <h4 id="journey-table-heading" class="text-sm font-bold tracking-wider uppercase text-ink">DAFTAR KEBUTUHAN ENGAGEMENT</h4>
+          <span id="journey-table-count" class="text-xs font-semibold text-rosewoodDark">0 item</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#DCE8E2] text-xs font-bold text-[#2F4F43] uppercase tracking-wider border-b border-stone-200/80">
+                <th class="py-2.5 px-4 w-12 text-center">NO</th>
+                <th class="py-2.5 px-4">KEBUTUHAN / AGENDA</th>
+                <th class="py-2.5 px-4">DETAIL</th>
+                <th class="py-2.5 px-4">VENDOR</th>
+                <th class="py-2.5 px-4 text-center">KONTAK / LINK</th>
+                <th class="py-2.5 px-4 text-right">ESTIMASI BIAYA</th>
+                <th class="py-2.5 px-4 text-center">STATUS</th>
+                <th class="py-2.5 px-4 w-14 text-right">AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="journey-tbody" class="divide-y divide-stone-200/70 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- MODAL: Edit Wedding Info -->
@@ -1114,6 +1206,121 @@
     </div>
   </div>
 
+  <!-- MODAL: Edit Info Lamaran / Prewedding / Honeymoon -->
+  <div id="modal-journey-info" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="journey-info-modal-title" class="text-lg font-semibold text-ink">Edit Info</h3>
+        <button type="button" data-close-modal="modal-journey-info" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-journey-info" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Tanggal / Jadwal</label>
+          <input id="ji-date" type="text" required placeholder="Contoh: 17 Januari 2027 atau 15–20 Juni 2027" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Lokasi / Destinasi</label>
+          <input id="ji-location" type="text" required placeholder="Contoh: Ubud & Uluwatu, Bali" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Konsep / Tema</label>
+          <input id="ji-theme" type="text" required placeholder="Contoh: Intimate Warm Ivory" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Target Anggaran (Rp)</label>
+          <input id="ji-budget" type="number" min="0" step="500000" required class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-journey-info" class="px-4 py-2 rounded-lg text-sm font-medium text-muted hover:bg-stone-100">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-sm font-medium bg-rosewood text-white hover:bg-rosewoodDark">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Item Lamaran / Prewedding / Honeymoon -->
+  <div id="modal-journey-item" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="journey-item-modal-title" class="text-lg font-semibold text-ink">Tambah Kebutuhan</h3>
+        <button type="button" data-close-modal="modal-journey-item" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-journey-item" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Kebutuhan / Agenda</label>
+          <input id="jt-title" type="text" required placeholder="Contoh: Sewa Villa / Cincin Tunangan / MUA" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Detail / Spesifikasi</label>
+          <input id="jt-detail" type="text" required placeholder="Contoh: 2 malam + floating breakfast" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Nama Vendor (Opsional)</label>
+            <input id="jt-vendor" type="text" placeholder="Contoh: Studio Lensa / Villa Ubud" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Kontak / Link Pembelian (Opsional)</label>
+            <input id="jt-contact" type="text" placeholder="0812-xxxx atau https://..." class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Estimasi Biaya (Rp)</label>
+            <input id="jt-cost" type="number" min="0" step="100000" required value="0" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Status</label>
+            <select id="jt-status" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30">
+              <option value="Belum">Belum</option>
+              <option value="Proses">Proses</option>
+              <option value="Selesai">Selesai</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-journey-item" class="px-4 py-2 rounded-lg text-sm font-medium text-muted hover:bg-stone-100">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-sm font-medium bg-rosewood text-white hover:bg-rosewoodDark">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Vendor & Kontak / Link Pembelian (Engagement / Pre-wedding / Honeymoon) -->
+  <div id="modal-journey-contact" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-semibold text-ink">Vendor &amp; Kontak / Link</h3>
+          <p id="jc-item-label" class="text-xs text-muted mt-0.5">Perbarui nama vendor dan kontak atau tautan pembelian</p>
+        </div>
+        <button type="button" data-close-modal="modal-journey-contact" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-journey-contact" class="space-y-3.5">
+        <input id="jc-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Nama Vendor / Toko</label>
+          <input id="jc-vendor" type="text" placeholder="Contoh: Flora Decor / Shopee Official" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Kontak Vendor (WA/HP) atau Link Pembelian (https://...)</label>
+          <input id="jc-contact" type="text" placeholder="0812-xxxx-xxxx atau https://shopee.co.id/..." class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+          <p class="text-[11px] text-muted mt-1">Jika diawali https:// akan tampil sebagai tombol Buka Link.</p>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-journey-contact" class="px-4 py-2 rounded-lg text-sm font-medium text-muted hover:bg-stone-100">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-sm font-medium bg-rosewood text-white hover:bg-rosewoodDark">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: Edit Link Pembelian Mahar & Seserahan -->
   <div id="modal-buy-link" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
@@ -1339,12 +1546,56 @@
             { id: 'h10', name: 'Buah-buahan Segar & Kue Tradisional', detail: 'Makanan (H-1)', cost: 850000, status: 'Belum Dibeli' },
             { id: 'h11', name: 'Sewa Box Akrilik & Jasa Hias (10 Box)', detail: 'Dekorasi Box', cost: 1500000, status: 'Belum Dibeli' }
           ]
+        },
+        journey: {
+          lamaran: {
+            date: '17 Januari 2027',
+            location: 'Kediaman Mempelai Wanita',
+            theme: 'Intimate Warm Ivory',
+            budget: 25000000,
+            items: [
+              { id: 'lm1', title: 'Cincin Tunangan (Sepasang)', detail: 'Emas putih / berlian + ukir nama', vendor: 'Butik Perhiasan Kasih', contactOrLink: '0812-7700-1122', cost: 8500000, status: 'Selesai' },
+              { id: 'lm2', title: 'Dekorasi Backdrop & Bunga Engagement', detail: 'Backdrop floral 3 meter & kursi keluarga', vendor: 'Flora & Linen Decor', contactOrLink: '0813-4421-7789', cost: 4500000, status: 'Proses' },
+              { id: 'lm3', title: 'Katering Keluarga (60 pax)', detail: 'Prasmanan siang & snack box tamu', vendor: 'Rasa Nusantara Catering', contactOrLink: '0811-9023-4411', cost: 6000000, status: 'Proses' },
+              { id: 'lm4', title: 'Hantaran Engagement (Kue, Buah & Kain)', detail: '5 box hantaran simbolis', vendor: 'Kue Tradisional Sari', contactOrLink: '', cost: 2000000, status: 'Belum' },
+              { id: 'lm5', title: 'Busana & MUA Engagement', detail: 'Kebaya modern & kemeja batik couple', vendor: 'Sanggar Rias Kirana', contactOrLink: '0812-3390-1122', cost: 2500000, status: 'Selesai' },
+              { id: 'lm6', title: 'Dokumentasi Foto & Video Engagement', detail: '1 fotografer & 1 videografer (4 jam)', vendor: 'Lensa Kisah Studio', contactOrLink: '0856-7712-3300', cost: 1500000, status: 'Belum' }
+            ]
+          },
+          prewedding: {
+            date: '21 Maret 2027',
+            location: 'Studio Indoor & Taman Kota',
+            theme: 'Editorial Casual & Formal',
+            budget: 12000000,
+            items: [
+              { id: 'pw1', title: 'Fotografer & Videografer Pre-wedding', detail: 'Full day shoot + 20 foto edit & cetak kanvas', vendor: 'Lensa Kisah Studio', contactOrLink: '0856-7712-3300', cost: 5500000, status: 'Proses' },
+              { id: 'pw2', title: 'Sewa Lokasi / Izin Spot Foto', detail: 'Studio indoor 3 jam + izin area taman', vendor: 'Studio Cahaya Senja', contactOrLink: '', cost: 1500000, status: 'Belum' },
+              { id: 'pw3', title: 'Busana Pre-wedding (2 Look)', detail: 'Sewa gaun formal, jas & outfit casual', vendor: 'Atelier Busana Elegan', contactOrLink: '', cost: 2200000, status: 'Belum' },
+              { id: 'pw4', title: 'MUA & Hairdo Pre-wedding', detail: '1x makeup + touch up ganti look', vendor: 'Sanggar Rias Kirana', contactOrLink: '0812-3390-1122', cost: 1500000, status: 'Belum' },
+              { id: 'pw5', title: 'Properti, Buket Bunga & Transportasi', detail: 'Hand bouquet segar & akomodasi tim', vendor: 'Florist Lokal', contactOrLink: '', cost: 1300000, status: 'Belum' }
+            ]
+          },
+          honeymoon: {
+            date: '15–20 Juni 2027',
+            location: 'Ubud & Uluwatu, Bali',
+            theme: '6H5M Romantic Villa Escape',
+            budget: 22000000,
+            items: [
+              { id: 'hm1', title: 'Tiket Pesawat PP (2 Orang)', detail: 'Jakarta – Denpasar (CGK–DPS) + bagasi', vendor: 'Maskapai Domestik', contactOrLink: '', cost: 4800000, status: 'Belum' },
+              { id: 'hm2', title: 'Private Pool Villa Ubud (3 Malam)', detail: 'Termasuk floating breakfast & dekorasi kamar', vendor: 'Villa Alam Ubud', contactOrLink: '0812-9988-4455', cost: 6600000, status: 'Proses' },
+              { id: 'hm3', title: 'Resort Uluwatu (2 Malam)', detail: 'Ocean view suite dekat pantai', vendor: 'Cliffside Resort Bali', contactOrLink: '', cost: 5200000, status: 'Belum' },
+              { id: 'hm4', title: 'Sewa Mobil / Driver & Antar Jemput', detail: '5 hari operasional + transfer bandara', vendor: 'Bali Private Tour', contactOrLink: '0819-3344-5566', cost: 2200000, status: 'Belum' },
+              { id: 'hm5', title: 'Romantic Dinner, Couple Spa & Wisata', detail: 'Sunset dinner Jimbaran & 90 menit spa', vendor: 'Jimbaran Sunset & Spa', contactOrLink: '', cost: 3200000, status: 'Belum' }
+            ]
+          }
         }
       };
     }
 
     let state = loadState();
+    let activePhase = 'menikah';
     let activeTab = 'overview';
+    let activeJourneySub = 'lamaran';
     let budgetChart = null;
     let rsvpChart = null;
     let countdownTimer = null;
@@ -1360,6 +1611,9 @@
             }
             if (!parsed.seserahan || !Array.isArray(parsed.seserahan.mahar) || !Array.isArray(parsed.seserahan.hantaran)) {
               parsed.seserahan = getDefaultState().seserahan;
+            }
+            if (!parsed.journey || !parsed.journey.lamaran || !parsed.journey.prewedding || !parsed.journey.honeymoon) {
+              parsed.journey = getDefaultState().journey;
             }
             return parsed;
           }
@@ -1484,6 +1738,9 @@
             }
             if (!remote.seserahan || !Array.isArray(remote.seserahan.mahar) || !Array.isArray(remote.seserahan.hantaran)) {
               remote.seserahan = getDefaultState().seserahan;
+            }
+            if (!remote.journey || !remote.journey.lamaran || !remote.journey.prewedding || !remote.journey.honeymoon) {
+              remote.journey = getDefaultState().journey;
             }
             state = remote;
             try {
@@ -1616,12 +1873,38 @@
       if (el) el.classList.add('hidden');
     }
 
+    function switchPhase(phaseName) {
+      activePhase = phaseName;
+      document.querySelectorAll('.phase-btn').forEach(btn => {
+        const isActive = btn.dataset.phase === phaseName;
+        btn.className = isActive
+          ? 'phase-btn active inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-rosewood text-white shadow-sm transition'
+          : 'phase-btn inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold text-muted hover:text-ink hover:bg-ivory transition';
+      });
+      const menikahWrap = document.getElementById('phase-menikah');
+      const journeyPanel = document.getElementById('panel-journey');
+      if (phaseName === 'menikah') {
+        menikahWrap.classList.remove('hidden');
+        journeyPanel.classList.add('hidden');
+        if (activeTab === 'overview') renderCharts();
+      } else {
+        menikahWrap.classList.add('hidden');
+        journeyPanel.classList.remove('hidden');
+        activeJourneySub = phaseName;
+        renderJourney();
+        if (window.lucide) window.lucide.createIcons();
+      }
+    }
+
     function switchTab(tabName) {
+      if (activePhase !== 'menikah') {
+        switchPhase('menikah');
+      }
       activeTab = tabName;
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === tabName);
       });
-      document.querySelectorAll('.tab-panel').forEach(panel => {
+      document.querySelectorAll('#phase-menikah .tab-panel').forEach(panel => {
         panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
       });
       if (tabName === 'overview') {
@@ -1652,54 +1935,54 @@
       document.getElementById('hero-venue-label').textContent = state.info.venue;
       document.getElementById('hero-theme-label').textContent = 'Tema: ' + state.info.theme;
 
-      // Budget KPI
-      const totalSpent = state.budget.reduce((acc, b) => acc + (Number(b.actual) || 0), 0);
-      const totalEstimated = state.budget.reduce((acc, b) => acc + (Number(b.estimated) || 0), 0);
-      const ceiling = Number(state.info.budgetCeiling) || 0;
-      const budgetPct = ceiling > 0 ? Math.min(100, Math.round((totalSpent / ceiling) * 100)) : 0;
-      const remaining = ceiling - totalSpent;
+      const j = state.journey || getDefaultState().journey;
+      const journeySecs = [j.lamaran, j.prewedding, j.honeymoon].filter(Boolean);
+      const journeyItems = journeySecs.flatMap(sec => Array.isArray(sec.items) ? sec.items : []);
 
-      document.getElementById('kpi-budget-spent').textContent = formatRupiah(totalSpent);
-      document.getElementById('kpi-budget-total').textContent = 'dari ' + formatRupiah(ceiling);
+      // Budget KPI (Combined across Menikah + Lamaran + Prewedding + Honeymoon)
+      const menikahSpent = state.budget.reduce((acc, b) => acc + (Number(b.actual) || 0), 0);
+      const menikahEstimated = state.budget.reduce((acc, b) => acc + (Number(b.estimated) || 0), 0);
+      const menikahCeiling = Number(state.info.budgetCeiling) || 0;
+      const menikahRemaining = menikahCeiling - menikahSpent;
+
+      const journeySpent = journeyItems.filter(i => i.status === 'Selesai').reduce((acc, i) => acc + (Number(i.cost) || 0), 0);
+      const journeyCeiling = journeySecs.reduce((acc, sec) => acc + (Number(sec.budget) || 0), 0);
+
+      const combinedSpent = menikahSpent + journeySpent;
+      const combinedCeiling = menikahCeiling + journeyCeiling;
+      const budgetPct = combinedCeiling > 0 ? Math.min(100, Math.round((combinedSpent / combinedCeiling) * 100)) : 0;
+
+      document.getElementById('kpi-budget-spent').textContent = formatRupiah(combinedSpent);
+      document.getElementById('kpi-budget-total').textContent = 'dari ' + formatRupiah(combinedCeiling);
       document.getElementById('kpi-budget-pct').textContent = budgetPct + '%';
       document.getElementById('kpi-budget-bar').style.width = budgetPct + '%';
 
-      document.getElementById('budget-ceiling-display').textContent = formatRupiah(ceiling);
-      document.getElementById('budget-estimated-display').textContent = formatRupiah(totalEstimated);
+      // Menikah -> Anggaran tab displays
+      document.getElementById('budget-ceiling-display').textContent = formatRupiah(menikahCeiling);
+      document.getElementById('budget-estimated-display').textContent = formatRupiah(menikahEstimated);
       const remEl = document.getElementById('budget-remaining-display');
-      remEl.textContent = formatRupiah(remaining);
-      remEl.className = 'text-lg font-semibold mt-0.5 ' + (remaining < 0 ? 'text-rose-600' : 'text-sage');
+      remEl.textContent = formatRupiah(menikahRemaining);
+      remEl.className = 'text-lg font-semibold mt-0.5 ' + (menikahRemaining < 0 ? 'text-rose-600' : 'text-sage');
 
-      // Guests KPI
-      const totalPax = state.guests.reduce((acc, g) => acc + (Number(g.pax) || 0), 0);
-      const confirmedPax = state.guests.filter(g => g.rsvp === 'Hadir').reduce((acc, g) => acc + (Number(g.pax) || 0), 0);
-      const pendingCount = state.guests.filter(g => g.rsvp === 'Menunggu').length;
-      const guestPct = totalPax > 0 ? Math.round((confirmedPax / totalPax) * 100) : 0;
-
-      document.getElementById('kpi-guest-confirmed').textContent = `${confirmedPax} pax`;
-      document.getElementById('kpi-guest-sub').textContent = `${state.guests.length} undangan • ${pendingCount} menunggu`;
-      document.getElementById('kpi-guest-pct').textContent = guestPct + '%';
-      document.getElementById('kpi-guest-bar').style.width = guestPct + '%';
-
-      // Tasks KPI
-      const totalTasks = state.tasks.length;
-      const doneTasks = state.tasks.filter(t => t.done).length;
+      // Tasks / Checklist KPI (Combined across all 4 tabs)
+      const totalTasks = state.tasks.length + journeyItems.length;
+      const doneTasks = state.tasks.filter(t => t.done).length + journeyItems.filter(i => i.status === 'Selesai').length;
       const taskPct = totalTasks > 0 ? Math.round((doneTasks / totalTasks) * 100) : 0;
 
       document.getElementById('kpi-task-done').textContent = `${doneTasks} / ${totalTasks}`;
-      document.getElementById('kpi-task-sub').textContent = `${totalTasks - doneTasks} tugas tersisa`;
+      document.getElementById('kpi-task-sub').textContent = `${totalTasks - doneTasks} item tersisa`;
       document.getElementById('kpi-task-pct').textContent = taskPct + '%';
       document.getElementById('kpi-task-bar').style.width = taskPct + '%';
 
-      // Vendors KPI
-      const totalVendors = state.vendors.length;
-      const bookedVendors = state.vendors.filter(v => v.status === 'DP' || v.status === 'Lunas').length;
-      const lunasVendors = state.vendors.filter(v => v.status === 'Lunas').length;
-      const dpVendors = state.vendors.filter(v => v.status === 'DP').length;
+      // Vendors & Kebutuhan Terkonfirmasi KPI (Combined across all 4 tabs)
+      const totalVendors = state.vendors.length + journeyItems.length;
+      const lunasVendors = state.vendors.filter(v => v.status === 'Lunas').length + journeyItems.filter(i => i.status === 'Selesai').length;
+      const dpVendors = state.vendors.filter(v => v.status === 'DP').length + journeyItems.filter(i => i.status === 'Proses').length;
+      const bookedVendors = lunasVendors + dpVendors;
       const vendorPct = totalVendors > 0 ? Math.round((bookedVendors / totalVendors) * 100) : 0;
 
       document.getElementById('kpi-vendor-booked').textContent = `${bookedVendors} / ${totalVendors}`;
-      document.getElementById('kpi-vendor-sub').textContent = `${lunasVendors} lunas • ${dpVendors} DP`;
+      document.getElementById('kpi-vendor-sub').textContent = `${lunasVendors} lunas/selesai • ${dpVendors} DP/proses`;
       document.getElementById('kpi-vendor-pct').textContent = vendorPct + '%';
       document.getElementById('kpi-vendor-bar').style.width = vendorPct + '%';
 
@@ -2236,6 +2519,133 @@
       renderSeserahanTable('hantaran', 'seserahan-tbody');
     }
 
+    const JOURNEY_META = {
+      lamaran: { label: 'Engagement', heading: 'DAFTAR KEBUTUHAN ENGAGEMENT', border: 'border-rosewood', bar: 'bg-rosewood', text: 'text-rosewood' },
+      prewedding: { label: 'Pre-wedding', heading: 'DAFTAR KEBUTUHAN PRE-WEDDING', border: 'border-gold', bar: 'bg-gold', text: 'text-gold' },
+      honeymoon: { label: 'Honeymoon', heading: 'DAFTAR RENCANA & BIAYA HONEYMOON', border: 'border-sage', bar: 'bg-sage', text: 'text-sage' }
+    };
+
+    function renderJourney() {
+      if (!state.journey) state.journey = getDefaultState().journey;
+      const keys = ['lamaran', 'prewedding', 'honeymoon'];
+
+      // Update 3 switcher cards & Overview summary
+      const ovCards = [];
+      keys.forEach(k => {
+        const sec = state.journey[k] || { date: '-', location: '-', theme: '-', budget: 0, items: [] };
+        const items = Array.isArray(sec.items) ? sec.items : [];
+        const done = items.filter(i => i.status === 'Selesai').length;
+        const pct = items.length > 0 ? Math.round((done / items.length) * 100) : 0;
+        const totalCost = items.reduce((s, i) => s + (Number(i.cost) || 0), 0);
+        const meta = JOURNEY_META[k];
+
+        ovCards.push(`
+          <button type="button" data-jump-phase="${k}" class="text-left p-4 rounded-xl bg-[#FBF4EF] hover:bg-[#F5E7DC] border border-[#EEDBD0] space-y-2 transition">
+            <div class="flex items-center justify-between text-xs font-semibold text-ink">
+              <span>${meta.label}</span>
+              <span class="${meta.text}">${done} / ${items.length} selesai (${pct}%)</span>
+            </div>
+            <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+              <div class="h-full ${meta.bar} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+            </div>
+            <p class="text-[11px] text-muted truncate">${escapeHtml(sec.date || '-')} • ${formatRupiah(totalCost)}</p>
+          </button>
+        `);
+      });
+
+      const ovJourney = document.getElementById('overview-journey-summary');
+      if (ovJourney) ovJourney.innerHTML = ovCards.join('');
+
+      // Active sub-section detail
+      const activeMeta = JOURNEY_META[activeJourneySub] || JOURNEY_META.lamaran;
+      const activeSec = state.journey[activeJourneySub] || { date: '-', location: '-', theme: '-', budget: 0, items: [] };
+      const allItems = Array.isArray(activeSec.items) ? activeSec.items : [];
+      const doneCount = allItems.filter(i => i.status === 'Selesai').length;
+      const activePct = allItems.length > 0 ? Math.round((doneCount / allItems.length) * 100) : 0;
+      const itemsTotal = allItems.reduce((s, i) => s + (Number(i.cost) || 0), 0);
+
+      document.getElementById('journey-active-title').textContent = `Persiapan ${activeMeta.label}`;
+      document.getElementById('journey-active-date').textContent = `Jadwal: ${activeSec.date || '-'}`;
+      document.getElementById('journey-active-location').textContent = `Lokasi: ${activeSec.location || '-'}`;
+      document.getElementById('journey-active-theme').textContent = `Konsep: ${activeSec.theme || '-'}`;
+      document.getElementById('journey-progress-text').textContent = `${doneCount} / ${allItems.length} (${activePct}%)`;
+      const progBar = document.getElementById('journey-progress-bar');
+      progBar.className = `h-full ${activeMeta.bar} rounded-full transition-all duration-300`;
+      progBar.style.width = activePct + '%';
+      document.getElementById('journey-target-budget').textContent = formatRupiah(activeSec.budget);
+      document.getElementById('journey-items-total').textContent = formatRupiah(itemsTotal);
+      document.getElementById('journey-table-heading').textContent = activeMeta.heading;
+
+      const filter = document.getElementById('filter-journey-status').value;
+      const filtered = allItems
+        .map((item, idx) => ({ ...item, num: idx + 1 }))
+        .filter(item => filter === 'all' || item.status === filter);
+
+      document.getElementById('journey-table-count').textContent = `${filtered.length} item`;
+      const tbody = document.getElementById('journey-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-muted text-sm">Tidak ada item yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const badgeStyle = item.status === 'Selesai'
+          ? 'bg-sageLight text-sage'
+          : item.status === 'Proses'
+            ? 'bg-amber-100 text-amber-800'
+            : 'bg-stone-200 text-stone-700';
+        const vendorName = String(item.vendor || '').trim();
+        const rawContact = String(item.contactOrLink || '').trim();
+        const isUrl = /^https?:\/\//i.test(rawContact);
+        const contactCell = isUrl
+          ? `<div class="inline-flex items-center gap-1.5">
+               <a href="${escapeHtml(rawContact)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sageLight hover:bg-sage text-sage hover:text-white text-xs font-semibold transition">
+                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                 <span>Buka Link</span>
+               </a>
+               <button type="button" data-edit-journey-contact="${escapeHtml(item.id)}" class="p-1 rounded-md text-muted hover:text-ink hover:bg-stone-100 transition" title="Ubah vendor/kontak/link">
+                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+               </button>
+             </div>`
+          : rawContact
+            ? `<div class="inline-flex items-center gap-1.5 text-xs text-ink">
+                 <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-ivory border border-stone-200/80">
+                   <i data-lucide="phone" class="w-3 h-3 text-sage"></i>
+                   <span>${escapeHtml(rawContact)}</span>
+                 </span>
+                 <button type="button" data-edit-journey-contact="${escapeHtml(item.id)}" class="p-1 rounded-md text-muted hover:text-ink hover:bg-stone-100 transition" title="Ubah vendor/kontak/link">
+                   <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                 </button>
+               </div>`
+            : `<button type="button" data-edit-journey-contact="${escapeHtml(item.id)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ivory hover:bg-cream text-muted hover:text-ink border border-stone-200 text-xs font-medium transition">
+                 <i data-lucide="link" class="w-3.5 h-3.5"></i>
+                 <span>+ Kontak/Link</span>
+               </button>`;
+        return `
+          <tr class="hover:bg-ivory/80 transition ${item.status === 'Selesai' ? 'bg-[#F8FBF9]' : ''}">
+            <td class="py-3 px-4 text-center font-medium text-muted">${item.num}</td>
+            <td class="py-3 px-4 font-medium ${item.status === 'Selesai' ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(item.title)}</td>
+            <td class="py-3 px-4 text-xs text-muted">${escapeHtml(item.detail)}</td>
+            <td class="py-3 px-4 text-xs font-medium text-ink">${escapeHtml(vendorName || '-')}</td>
+            <td class="py-3 px-4 text-center">${contactCell}</td>
+            <td class="py-3 px-4 text-right font-semibold text-ink">${formatRupiah(item.cost)}</td>
+            <td class="py-3 px-4 text-center">
+              <select data-journey-status="${escapeHtml(item.id)}" class="text-xs font-semibold px-2.5 py-1 rounded-full border-0 cursor-pointer ${badgeStyle}">
+                <option value="Belum" ${item.status === 'Belum' ? 'selected' : ''}>Belum</option>
+                <option value="Proses" ${item.status === 'Proses' ? 'selected' : ''}>Proses</option>
+                <option value="Selesai" ${item.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+              </select>
+            </td>
+            <td class="py-3 px-4 text-right">
+              <button type="button" data-delete-journey-id="${escapeHtml(item.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus item">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function renderAll() {
       renderHeaderAndKPIs();
       renderOverviewWidgets();
@@ -2246,6 +2656,7 @@
       renderRundown();
       renderKua();
       renderSeserahan();
+      renderJourney();
       if (activeTab === 'overview') {
         renderCharts();
       }
@@ -2267,7 +2678,12 @@
         startCloudPolling();
       }
 
-      // Tabs
+      // Primary 4 Phase Tabs
+      document.querySelectorAll('.phase-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchPhase(btn.dataset.phase));
+      });
+
+      // Sub-tabs inside Menikah
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
@@ -2304,6 +2720,27 @@
       document.getElementById('btn-open-rundown-modal').addEventListener('click', () => openModal('modal-rundown'));
       document.getElementById('btn-open-kua-modal').addEventListener('click', () => openModal('modal-kua'));
       document.getElementById('btn-open-seserahan-modal').addEventListener('click', () => openModal('modal-seserahan'));
+
+      // Delegated jump to phase (Lamaran, Prewedding, Honeymoon) from Overview cards
+
+      document.getElementById('btn-edit-journey-info').addEventListener('click', () => {
+        const sec = state.journey[activeJourneySub];
+        const meta = JOURNEY_META[activeJourneySub];
+        document.getElementById('journey-info-modal-title').textContent = `Edit Info ${meta.label}`;
+        document.getElementById('ji-date').value = sec.date || '';
+        document.getElementById('ji-location').value = sec.location || '';
+        document.getElementById('ji-theme').value = sec.theme || '';
+        document.getElementById('ji-budget').value = sec.budget || 0;
+        openModal('modal-journey-info');
+      });
+
+      document.getElementById('btn-open-journey-item-modal').addEventListener('click', () => {
+        const meta = JOURNEY_META[activeJourneySub];
+        document.getElementById('journey-item-modal-title').textContent = `Tambah Kebutuhan ${meta.label}`;
+        openModal('modal-journey-item');
+      });
+
+      document.getElementById('filter-journey-status').addEventListener('change', renderJourney);
       document.getElementById('btn-reset-demo').addEventListener('click', () => openModal('modal-reset'));
 
       const openCloudModal = () => {
@@ -2529,6 +2966,57 @@
         closeModal('modal-buy-link');
       });
 
+      document.getElementById('form-journey-info').addEventListener('submit', e => {
+        e.preventDefault();
+        const sec = state.journey[activeJourneySub];
+        sec.date = document.getElementById('ji-date').value.trim();
+        sec.location = document.getElementById('ji-location').value.trim();
+        sec.theme = document.getElementById('ji-theme').value.trim();
+        sec.budget = Number(document.getElementById('ji-budget').value) || 0;
+        saveState();
+        renderAll();
+        closeModal('modal-journey-info');
+        showToast(`Info ${JOURNEY_META[activeJourneySub].label} diperbarui.`);
+      });
+
+      document.getElementById('form-journey-item').addEventListener('submit', e => {
+        e.preventDefault();
+        const sec = state.journey[activeJourneySub];
+        if (!Array.isArray(sec.items)) sec.items = [];
+        sec.items.push({
+          id: activeJourneySub.slice(0, 2) + '_' + Date.now(),
+          title: document.getElementById('jt-title').value.trim(),
+          detail: document.getElementById('jt-detail').value.trim(),
+          vendor: document.getElementById('jt-vendor').value.trim(),
+          contactOrLink: document.getElementById('jt-contact').value.trim(),
+          cost: Number(document.getElementById('jt-cost').value) || 0,
+          status: document.getElementById('jt-status').value
+        });
+        saveState();
+        renderAll();
+        e.target.reset();
+        closeModal('modal-journey-item');
+        showToast(`Item ${JOURNEY_META[activeJourneySub].label} ditambahkan.`);
+      });
+
+      document.getElementById('form-journey-contact').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('jc-id').value;
+        const vendor = document.getElementById('jc-vendor').value.trim();
+        const contactOrLink = document.getElementById('jc-contact').value.trim();
+        if (state.journey && state.journey[activeJourneySub]) {
+          const item = state.journey[activeJourneySub].items.find(i => i.id === id);
+          if (item) {
+            item.vendor = vendor;
+            item.contactOrLink = contactOrLink;
+            saveState();
+            renderAll();
+            showToast('Vendor & kontak/link berhasil disimpan.');
+          }
+        }
+        closeModal('modal-journey-contact');
+      });
+
       // Filters
       document.getElementById('filter-budget-category').addEventListener('change', renderBudgetTable);
       document.getElementById('filter-budget-status').addEventListener('change', renderBudgetTable);
@@ -2572,6 +3060,9 @@
             if (!parsed.seserahan || !Array.isArray(parsed.seserahan.mahar) || !Array.isArray(parsed.seserahan.hantaran)) {
               parsed.seserahan = getDefaultState().seserahan;
             }
+            if (!parsed.journey || !parsed.journey.lamaran || !parsed.journey.prewedding || !parsed.journey.honeymoon) {
+              parsed.journey = getDefaultState().journey;
+            }
             state = parsed;
             saveState();
             renderAll();
@@ -2594,6 +3085,18 @@
             item.done = e.target.checked;
             saveState();
             renderAll();
+          }
+          return;
+        }
+
+        const journeyStatusId = e.target.getAttribute('data-journey-status');
+        if (journeyStatusId && state.journey && state.journey[activeJourneySub]) {
+          const item = state.journey[activeJourneySub].items.find(i => i.id === journeyStatusId);
+          if (item) {
+            item.status = e.target.value;
+            saveState();
+            renderAll();
+            showToast('Status diperbarui.');
           }
           return;
         }
@@ -2711,6 +3214,36 @@
           saveState();
           renderAll();
           showToast('Tugas dihapus.');
+          return;
+        }
+
+        const jumpPhase = e.target.closest('[data-jump-phase]');
+        if (jumpPhase) {
+          switchPhase(jumpPhase.getAttribute('data-jump-phase'));
+          return;
+        }
+
+        const editJourneyContact = e.target.closest('[data-edit-journey-contact]');
+        if (editJourneyContact && state.journey && state.journey[activeJourneySub]) {
+          const id = editJourneyContact.getAttribute('data-edit-journey-contact');
+          const item = state.journey[activeJourneySub].items.find(i => i.id === id);
+          if (item) {
+            document.getElementById('jc-id').value = id;
+            document.getElementById('jc-item-label').textContent = item.title;
+            document.getElementById('jc-vendor').value = item.vendor || '';
+            document.getElementById('jc-contact').value = item.contactOrLink || '';
+            openModal('modal-journey-contact');
+          }
+          return;
+        }
+
+        const delJourney = e.target.closest('[data-delete-journey-id]');
+        if (delJourney && state.journey && state.journey[activeJourneySub]) {
+          const id = delJourney.getAttribute('data-delete-journey-id');
+          state.journey[activeJourneySub].items = state.journey[activeJourneySub].items.filter(i => i.id !== id);
+          saveState();
+          renderAll();
+          showToast('Item dihapus.');
           return;
         }
 

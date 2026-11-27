@@ -722,6 +722,7 @@
                 <th class="py-2.5 px-4">ITEM MAHAR</th>
                 <th class="py-2.5 px-4">DETAIL / SPESIFIKASI</th>
                 <th class="py-2.5 px-4 text-right">ESTIMASI BIAYA</th>
+                <th class="py-2.5 px-4 text-center">LINK PEMBELIAN</th>
                 <th class="py-2.5 px-4 text-center">STATUS</th>
                 <th class="py-2.5 px-4 w-14 text-right">AKSI</th>
               </tr>
@@ -745,6 +746,7 @@
                 <th class="py-2.5 px-4">NAMA BARANG</th>
                 <th class="py-2.5 px-4">KATEGORI</th>
                 <th class="py-2.5 px-4 text-right">ESTIMASI BIAYA</th>
+                <th class="py-2.5 px-4 text-center">LINK PEMBELIAN</th>
                 <th class="py-2.5 px-4 text-center">STATUS</th>
                 <th class="py-2.5 px-4 w-14 text-right">AKSI</th>
               </tr>
@@ -1100,9 +1102,41 @@
             </select>
           </div>
         </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Link Pembelian (Opsional)</label>
+          <input id="s-url" type="url" placeholder="https://shopee.co.id/... atau https://tokopedia.com/..." class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+        </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" data-close-modal="modal-seserahan" class="px-4 py-2 rounded-lg text-sm font-medium text-muted hover:bg-stone-100">Batal</button>
           <button type="submit" class="px-4 py-2 rounded-lg text-sm font-medium bg-rosewood text-white hover:bg-rosewoodDark">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Link Pembelian Mahar & Seserahan -->
+  <div id="modal-buy-link" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base sm:text-lg font-semibold text-ink">Link Pembelian</h3>
+          <p id="buy-link-item-label" class="text-xs text-muted mt-0.5">Tambahkan tautan produk online</p>
+        </div>
+        <button type="button" data-close-modal="modal-buy-link" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-buy-link" class="space-y-3.5">
+        <input id="bl-list" type="hidden" />
+        <input id="bl-id" type="hidden" />
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">URL Toko / Produk (Shopee, Tokopedia, dll.)</label>
+          <input id="bl-url" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+          <p class="text-[11px] text-muted mt-1">Kosongkan lalu simpan jika ingin menghapus link.</p>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-buy-link" class="px-4 py-2 rounded-lg text-sm font-medium text-muted hover:bg-stone-100">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-sm font-medium bg-rosewood text-white hover:bg-rosewoodDark">Simpan Link</button>
         </div>
       </form>
     </div>
@@ -2098,7 +2132,7 @@
         .filter(item => filter === 'all' || item.status === filter);
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-muted text-sm">Tidak ada item yang sesuai filter.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-muted text-sm">Tidak ada item yang sesuai filter.</td></tr>`;
         return;
       }
 
@@ -2108,12 +2142,29 @@
           : item.status === 'Sudah Dibeli'
             ? 'bg-amber-100 text-amber-800'
             : 'bg-stone-200 text-stone-700';
+        const rawUrl = String(item.buyUrl || '').trim();
+        const hasValidUrl = /^https?:\/\//i.test(rawUrl);
+        const linkCell = hasValidUrl
+          ? `<div class="inline-flex items-center gap-1.5">
+               <a href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sageLight hover:bg-sage text-sage hover:text-white text-xs font-semibold transition">
+                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                 <span>Buka Link</span>
+               </a>
+               <button type="button" data-edit-link-list="${listKey}" data-edit-link-id="${escapeHtml(item.id)}" class="p-1 rounded-md text-muted hover:text-ink hover:bg-stone-100 transition" title="Ubah link pembelian">
+                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+               </button>
+             </div>`
+          : `<button type="button" data-edit-link-list="${listKey}" data-edit-link-id="${escapeHtml(item.id)}" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ivory hover:bg-cream text-muted hover:text-ink border border-stone-200 text-xs font-medium transition">
+               <i data-lucide="link" class="w-3.5 h-3.5"></i>
+               <span>+ Link</span>
+             </button>`;
         return `
           <tr class="hover:bg-ivory/80 transition ${item.status === 'Sudah Dihias' ? 'bg-[#F8FBF9]' : ''}">
             <td class="py-3 px-4 text-center font-medium text-muted">${item.num}</td>
             <td class="py-3 px-4 font-medium text-ink">${escapeHtml(item.name)}</td>
             <td class="py-3 px-4 text-xs text-muted">${escapeHtml(item.detail)}</td>
             <td class="py-3 px-4 text-right font-semibold text-ink">${formatRupiah(item.cost)}</td>
+            <td class="py-3 px-4 text-center">${linkCell}</td>
             <td class="py-3 px-4 text-center">
               <select data-seserahan-list="${listKey}" data-seserahan-status="${escapeHtml(item.id)}" class="text-xs font-semibold px-2.5 py-1 rounded-full border-0 cursor-pointer ${badgeStyle}">
                 <option value="Belum Dibeli" ${item.status === 'Belum Dibeli' ? 'selected' : ''}>Belum Dibeli</option>
@@ -2451,13 +2502,31 @@
           name: document.getElementById('s-name').value.trim(),
           detail: document.getElementById('s-detail').value.trim(),
           cost: Number(document.getElementById('s-cost').value) || 0,
-          status: document.getElementById('s-status').value
+          status: document.getElementById('s-status').value,
+          buyUrl: document.getElementById('s-url').value.trim()
         });
         saveState();
         renderAll();
         e.target.reset();
         closeModal('modal-seserahan');
         showToast(listKey === 'mahar' ? 'Item mahar ditambahkan.' : 'Item seserahan ditambahkan.');
+      });
+
+      document.getElementById('form-buy-link').addEventListener('submit', e => {
+        e.preventDefault();
+        const listKey = document.getElementById('bl-list').value;
+        const id = document.getElementById('bl-id').value;
+        const url = document.getElementById('bl-url').value.trim();
+        if (state.seserahan && Array.isArray(state.seserahan[listKey])) {
+          const item = state.seserahan[listKey].find(s => s.id === id);
+          if (item) {
+            item.buyUrl = url;
+            saveState();
+            renderAll();
+            showToast(url ? 'Link pembelian disimpan.' : 'Link pembelian dihapus.');
+          }
+        }
+        closeModal('modal-buy-link');
       });
 
       // Filters
@@ -2642,6 +2711,23 @@
           saveState();
           renderAll();
           showToast('Tugas dihapus.');
+          return;
+        }
+
+        const editLink = e.target.closest('[data-edit-link-id]');
+        if (editLink) {
+          const listKey = editLink.getAttribute('data-edit-link-list');
+          const id = editLink.getAttribute('data-edit-link-id');
+          if (state.seserahan && Array.isArray(state.seserahan[listKey])) {
+            const item = state.seserahan[listKey].find(s => s.id === id);
+            if (item) {
+              document.getElementById('bl-list').value = listKey;
+              document.getElementById('bl-id').value = id;
+              document.getElementById('bl-url').value = item.buyUrl || '';
+              document.getElementById('buy-link-item-label').textContent = item.name;
+              openModal('modal-buy-link');
+            }
+          }
           return;
         }
 

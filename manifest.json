@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Wedding Planner App",
   "short_name": "Wedding Planner",
-  "description": "Aplikasi perencanaan pernikahan lengkap: Engagement, Pre-wedding, Marriage, hingga Honeymoon dengan sinkronisasi real-time untuk 2 orang.",
+  "description": "Aplikasi perencanaan pernikahan lengkap: Engagement, Pre-wedding, Wedding, hingga Honeymoon dengan sinkronisasi real-time untuk 2 orang.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -228,7 +228,7 @@
       <button type="button" data-phase="menikah" class="phase-btn sidebar-phase-btn active w-full flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-xl text-sm font-semibold bg-rosewood text-white shadow-sm transition">
         <span class="inline-flex items-center gap-2.5">
           <i data-lucide="heart-handshake" class="w-4 h-4"></i>
-          <span>Marriage</span>
+          <span>Wedding</span>
         </span>
         <span id="sb-badge-menikah" class="text-[11px] px-2 py-0.5 rounded-full bg-white/20 text-white font-medium">0%</span>
       </button>
@@ -269,7 +269,7 @@
           <i data-lucide="heart-handshake" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
-          <h1 id="app-topbar-title" class="text-sm sm:text-base font-bold tracking-tight text-ink truncate">Marriage</h1>
+          <h1 id="app-topbar-title" class="text-sm sm:text-base font-bold tracking-tight text-ink truncate">Wedding</h1>
           <p class="text-[11px] text-muted truncate">Dasbor Wedding Planner</p>
         </div>
       </div>
@@ -453,7 +453,7 @@
     <!-- PHASE: MENIKAH WRAPPER -->
     <div id="phase-menikah" class="space-y-6">
       <!-- Sub-Navigation Tabs inside Menikah -->
-      <div class="bg-white/90 p-1.5 rounded-2xl border border-stone-200/80 shadow-xs flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="Sub-menu Marriage">
+      <div class="bg-white/90 p-1.5 rounded-2xl border border-stone-200/80 shadow-xs flex items-center gap-1 overflow-x-auto no-scrollbar" aria-label="Sub-menu Wedding">
         <button type="button" data-tab="overview" class="tab-btn active shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-muted hover:text-ink transition">
           <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
           <span>Ringkasan</span>
@@ -1084,7 +1084,7 @@
       </button>
       <button type="button" data-phase="menikah" class="phase-btn bottom-phase-btn active flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-semibold text-rosewood bg-rosewood/10 transition">
         <i data-lucide="heart-handshake" class="w-5 h-5"></i>
-        <span>Marriage</span>
+        <span>Wedding</span>
       </button>
       <button type="button" data-phase="honeymoon" class="phase-btn bottom-phase-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl text-[11px] font-semibold text-muted transition">
         <i data-lucide="plane" class="w-5 h-5"></i>
@@ -1165,7 +1165,7 @@
   <div id="modal-ceiling" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-stone-200 space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-semibold text-ink">Ubah Plafon Anggaran Marriage</h3>
+        <h3 class="text-base font-semibold text-ink">Ubah Plafon Anggaran Wedding</h3>
         <button type="button" data-close-modal="modal-ceiling" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -2304,7 +2304,7 @@
     const PHASE_TITLES = {
       lamaran: 'Engagement',
       prewedding: 'Pre-wedding',
-      menikah: 'Marriage',
+      menikah: 'Wedding',
       honeymoon: 'Honeymoon'
     };
 
@@ -2330,7 +2330,7 @@
       });
 
       const titleEl = document.getElementById('app-topbar-title');
-      if (titleEl) titleEl.textContent = PHASE_TITLES[phaseName] || 'Marriage';
+      if (titleEl) titleEl.textContent = PHASE_TITLES[phaseName] || 'Wedding';
 
       const menikahWrap = document.getElementById('phase-menikah');
       const journeyPanel = document.getElementById('panel-journey');

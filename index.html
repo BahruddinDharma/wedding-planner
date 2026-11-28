@@ -1035,6 +1035,36 @@
           </table>
         </div>
       </div>
+
+      <!-- Honeymoon Only: Lokasi & Tempat yang Akan Dikunjungi -->
+      <div id="honeymoon-places-card" class="hidden bg-white rounded-2xl border border-stone-200/80 shadow-sm overflow-hidden">
+        <div class="bg-[#F6E4D8] px-4 py-3 border-b border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <h4 class="text-sm font-bold tracking-wider uppercase text-ink">LOKASI &amp; TEMPAT YANG AKAN DIKUNJUNGI</h4>
+            <span id="hm-places-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/80 text-sage">0 / 0 dikunjungi</span>
+          </div>
+          <button id="btn-open-hm-place-modal" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rosewood hover:bg-rosewoodDark text-white text-xs font-semibold shadow-xs transition">
+            <i data-lucide="map-pin-plus" class="w-3.5 h-3.5"></i>
+            <span>Tambah Tempat</span>
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#DCE8E2] text-xs font-bold text-[#2F4F43] uppercase tracking-wider border-b border-stone-200/80">
+                <th class="py-2.5 px-4 w-12 text-center">NO</th>
+                <th class="py-2.5 px-4">HARI / JADWAL</th>
+                <th class="py-2.5 px-4">TEMPAT YANG DIKUNJUNGI</th>
+                <th class="py-2.5 px-4">LOKASI / AREA</th>
+                <th class="py-2.5 px-4">MAPS / CATATAN</th>
+                <th class="py-2.5 px-4 w-20 text-center">STATUS</th>
+                <th class="py-2.5 px-4 w-20 text-right">AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="hm-places-tbody" class="divide-y divide-stone-200/70 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -1628,6 +1658,49 @@
     </div>
   </div>
 
+  <!-- MODAL: Tambah / Ubah Lokasi & Tempat Honeymoon -->
+  <div id="modal-hm-place" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modal-hm-place-title" class="text-lg font-semibold text-ink">Tambah Tempat Honeymoon</h3>
+        <button type="button" data-close-modal="modal-hm-place" class="p-1.5 rounded-lg text-muted hover:bg-stone-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-hm-place" class="space-y-3.5">
+        <input id="hp-id" type="hidden" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Hari / Jadwal</label>
+            <input id="hp-day" type="text" required placeholder="Contoh: Hari 1 • Sore" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-muted mb-1">Lokasi / Area</label>
+            <input id="hp-location" type="text" required placeholder="Contoh: Ubud, Bali" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Tempat yang Akan Dikunjungi</label>
+          <input id="hp-name" type="text" required placeholder="Contoh: Tegallalang Rice Terrace" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-muted mb-1">Link Google Maps atau Catatan (Opsional)</label>
+          <input id="hp-note" type="text" placeholder="https://maps.google.com/... atau Datang sebelum sunset" class="w-full px-3 py-2 rounded-lg border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosewood/30" />
+        </div>
+        <div class="pt-1">
+          <label class="inline-flex items-center gap-2 text-sm font-medium text-ink cursor-pointer">
+            <input id="hp-done" type="checkbox" class="w-4 h-4 accent-sage rounded cursor-pointer" />
+            <span>Sudah Dikunjungi</span>
+          </label>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" data-close-modal="modal-hm-place" class="px-4 py-2 rounded-lg text-sm font-medium text-muted hover:bg-stone-100">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-sm font-medium bg-rosewood text-white hover:bg-rosewoodDark">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: Edit Vendor & Kontak / Link Pembelian (Engagement / Pre-wedding / Honeymoon) -->
   <div id="modal-journey-contact" class="fixed inset-0 z-50 hidden bg-stone-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-stone-200 space-y-4">
@@ -1928,6 +2001,13 @@
               { id: 'hm3', title: 'Resort Uluwatu (2 Malam)', detail: 'Ocean view suite dekat pantai', vendor: 'Cliffside Resort Bali', contactOrLink: '', cost: 5200000, status: 'Belum' },
               { id: 'hm4', title: 'Sewa Mobil / Driver & Antar Jemput', detail: '5 hari operasional + transfer bandara', vendor: 'Bali Private Tour', contactOrLink: '0819-3344-5566', cost: 2200000, status: 'Belum' },
               { id: 'hm5', title: 'Romantic Dinner, Couple Spa & Wisata', detail: 'Sunset dinner Jimbaran & 90 menit spa', vendor: 'Jimbaran Sunset & Spa', contactOrLink: '', cost: 3200000, status: 'Belum' }
+            ],
+            places: [
+              { id: 'hp1', day: 'Hari 1 • Sore', name: 'Campuhan Ridge Walk & Kafe Sunset', location: 'Ubud, Gianyar', note: 'Jalan santai sore setelah check-in villa', done: false },
+              { id: 'hp2', day: 'Hari 2 • Pagi', name: 'Tegallalang Rice Terrace & Cretya', location: 'Tegallalang, Ubud', note: 'Datang pagi sekitar pukul 08.00 agar tidak ramai', done: false },
+              { id: 'hp3', day: 'Hari 3 • Siang', name: 'Tegenungan Waterfall & Couple Spa', location: 'Gianyar & Ubud', note: 'Reservasi spa 90 menit sore hari', done: false },
+              { id: 'hp4', day: 'Hari 4 • Sore', name: 'Pura Luhur Uluwatu & Tari Kecak', location: 'Uluwatu, Badung', note: 'Pesan tiket Tari Kecak sesi sunset (18.00 WITA)', done: false },
+              { id: 'hp5', day: 'Hari 5 • Sore', name: 'Pantai Melasti & Romantic Dinner Jimbaran', location: 'Ungasan & Jimbaran', note: 'Seafood sunset dinner di tepi pantai', done: false }
             ]
           }
         }
@@ -1956,6 +2036,9 @@
             }
             if (!parsed.journey || !parsed.journey.lamaran || !parsed.journey.prewedding || !parsed.journey.honeymoon) {
               parsed.journey = getDefaultState().journey;
+            }
+            if (!Array.isArray(parsed.journey.honeymoon.places)) {
+              parsed.journey.honeymoon.places = getDefaultState().journey.honeymoon.places;
             }
             return parsed;
           }
@@ -2083,6 +2166,9 @@
             }
             if (!remote.journey || !remote.journey.lamaran || !remote.journey.prewedding || !remote.journey.honeymoon) {
               remote.journey = getDefaultState().journey;
+            }
+            if (!Array.isArray(remote.journey.honeymoon.places)) {
+              remote.journey.honeymoon.places = getDefaultState().journey.honeymoon.places;
             }
             state = remote;
             try {
@@ -3080,6 +3166,59 @@
           </tr>
         `;
       }).join('');
+
+      // Honeymoon-only Places to Visit table
+      const placesCard = document.getElementById('honeymoon-places-card');
+      if (placesCard) {
+        if (activeJourneySub === 'honeymoon') {
+          placesCard.classList.remove('hidden');
+          if (!Array.isArray(state.journey.honeymoon.places)) {
+            state.journey.honeymoon.places = getDefaultState().journey.honeymoon.places;
+          }
+          const places = state.journey.honeymoon.places;
+          const visited = places.filter(p => p.done).length;
+          document.getElementById('hm-places-badge').textContent = `${visited} / ${places.length} dikunjungi`;
+          const ptbody = document.getElementById('hm-places-tbody');
+          if (places.length === 0) {
+            ptbody.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-muted text-sm">Belum ada tempat yang direncanakan. Klik "Tambah Tempat" untuk menambahkan destinasi.</td></tr>`;
+          } else {
+            ptbody.innerHTML = places.map((p, idx) => {
+              const rawNote = String(p.note || '').trim();
+              const isMapUrl = /^https?:\/\//i.test(rawNote);
+              const noteCell = isMapUrl
+                ? `<a href="${escapeHtml(rawNote)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-sageLight hover:bg-sage text-sage hover:text-white text-xs font-semibold transition">
+                     <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                     <span>Buka Maps</span>
+                   </a>`
+                : `<span class="text-xs text-muted">${escapeHtml(rawNote || '-')}</span>`;
+              return `
+                <tr class="hover:bg-ivory/80 transition ${p.done ? 'bg-[#F8FBF9]' : ''}">
+                  <td class="py-3 px-4 text-center font-medium text-muted">${idx + 1}</td>
+                  <td class="py-3 px-4 text-xs font-semibold text-rosewood whitespace-nowrap">${escapeHtml(p.day || '-')}</td>
+                  <td class="py-3 px-4 font-medium ${p.done ? 'line-through text-muted' : 'text-ink'}">${escapeHtml(p.name)}</td>
+                  <td class="py-3 px-4 text-xs font-medium text-ink">${escapeHtml(p.location || '-')}</td>
+                  <td class="py-3 px-4">${noteCell}</td>
+                  <td class="py-3 px-4 text-center">
+                    <input type="checkbox" data-toggle-hm-place="${escapeHtml(p.id)}" ${p.done ? 'checked' : ''} aria-label="Status ${escapeHtml(p.name)}" class="w-4 h-4 accent-sage rounded cursor-pointer align-middle" />
+                  </td>
+                  <td class="py-3 px-4 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1">
+                      <button type="button" data-edit-hm-place="${escapeHtml(p.id)}" class="p-1.5 rounded-lg text-muted hover:text-rosewood hover:bg-ivory transition" title="Ubah tempat">
+                        <i data-lucide="pencil" class="w-4 h-4"></i>
+                      </button>
+                      <button type="button" data-delete-hm-place="${escapeHtml(p.id)}" class="p-1.5 rounded-lg text-muted hover:text-rose-600 hover:bg-rose-50 transition" title="Hapus tempat">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+          }
+        } else {
+          placesCard.classList.add('hidden');
+        }
+      }
     }
 
     function renderAll() {
@@ -3301,6 +3440,38 @@
       });
 
       document.getElementById('filter-journey-status').addEventListener('change', renderJourney);
+
+      document.getElementById('btn-open-hm-place-modal').addEventListener('click', () => {
+        document.getElementById('form-hm-place').reset();
+        document.getElementById('hp-id').value = '';
+        document.getElementById('modal-hm-place-title').textContent = 'Tambah Tempat Honeymoon';
+        openModal('modal-hm-place');
+      });
+
+      document.getElementById('form-hm-place').addEventListener('submit', e => {
+        e.preventDefault();
+        if (!Array.isArray(state.journey.honeymoon.places)) state.journey.honeymoon.places = [];
+        const editId = document.getElementById('hp-id').value;
+        const payload = {
+          day: document.getElementById('hp-day').value.trim(),
+          name: document.getElementById('hp-name').value.trim(),
+          location: document.getElementById('hp-location').value.trim(),
+          note: document.getElementById('hp-note').value.trim(),
+          done: document.getElementById('hp-done').checked
+        };
+        if (editId) {
+          const existing = state.journey.honeymoon.places.find(p => p.id === editId);
+          if (existing) Object.assign(existing, payload);
+        } else {
+          state.journey.honeymoon.places.push({ id: 'hp_' + Date.now(), ...payload });
+        }
+        saveState();
+        renderAll();
+        e.target.reset();
+        document.getElementById('hp-id').value = '';
+        closeModal('modal-hm-place');
+        showToast(editId ? 'Tempat honeymoon diperbarui.' : 'Tempat honeymoon ditambahkan.');
+      });
       document.getElementById('btn-reset-demo').addEventListener('click', () => openModal('modal-reset'));
 
       const openCloudModal = () => {
@@ -3721,6 +3892,9 @@
             if (!parsed.journey || !parsed.journey.lamaran || !parsed.journey.prewedding || !parsed.journey.honeymoon) {
               parsed.journey = getDefaultState().journey;
             }
+            if (!Array.isArray(parsed.journey.honeymoon.places)) {
+              parsed.journey.honeymoon.places = getDefaultState().journey.honeymoon.places;
+            }
             state = parsed;
             saveState();
             renderAll();
@@ -3741,6 +3915,17 @@
           const item = state.tasks.find(t => t.id === taskId);
           if (item) {
             item.done = e.target.checked;
+            saveState();
+            renderAll();
+          }
+          return;
+        }
+
+        const hmPlaceToggleId = e.target.getAttribute('data-toggle-hm-place');
+        if (hmPlaceToggleId && state.journey && state.journey.honeymoon && Array.isArray(state.journey.honeymoon.places)) {
+          const p = state.journey.honeymoon.places.find(x => x.id === hmPlaceToggleId);
+          if (p) {
+            p.done = e.target.checked;
             saveState();
             renderAll();
           }
@@ -3942,6 +4127,33 @@
               openModal('modal-seserahan');
             }
           }
+          return;
+        }
+
+        const editHmPlace = e.target.closest('[data-edit-hm-place]');
+        if (editHmPlace && state.journey && state.journey.honeymoon && Array.isArray(state.journey.honeymoon.places)) {
+          const id = editHmPlace.getAttribute('data-edit-hm-place');
+          const p = state.journey.honeymoon.places.find(x => x.id === id);
+          if (p) {
+            document.getElementById('hp-id').value = p.id;
+            document.getElementById('modal-hm-place-title').textContent = 'Ubah Tempat Honeymoon';
+            document.getElementById('hp-day').value = p.day || '';
+            document.getElementById('hp-name').value = p.name || '';
+            document.getElementById('hp-location').value = p.location || '';
+            document.getElementById('hp-note').value = p.note || '';
+            document.getElementById('hp-done').checked = Boolean(p.done);
+            openModal('modal-hm-place');
+          }
+          return;
+        }
+
+        const delHmPlace = e.target.closest('[data-delete-hm-place]');
+        if (delHmPlace && state.journey && state.journey.honeymoon && Array.isArray(state.journey.honeymoon.places)) {
+          const id = delHmPlace.getAttribute('data-delete-hm-place');
+          state.journey.honeymoon.places = state.journey.honeymoon.places.filter(x => x.id !== id);
+          saveState();
+          renderAll();
+          showToast('Tempat dihapus dari daftar.');
           return;
         }
 

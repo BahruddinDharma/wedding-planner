@@ -1,0 +1,23 @@
+PANDUAN MEMBUAT FILE APK ANDROID (GRATIS VIA GITHUB PAGES + PWABUILDER)
+=======================================================================
+
+Isi paket ini:
+- index.html             : Aplikasi Wedding Planner lengkap
+- manifest.json          : Konfigurasi aplikasi PWA
+- sw.js                  : Service Worker agar mendukung mode aplikasi & offline
+- icon-192.png           : Ikon aplikasi 192x192
+- icon-512.png           : Ikon aplikasi 512x512
+- icon-512-maskable.png  : Ikon adaptif Android 512x512
+
+LANGKAH 1 — UNGGAH KE GITHUB PAGES
+1. Ekstrak (unzip) seluruh file di dalam paket ini.
+2. Buka repositori GitHub Pages Anda (misalnya: wedding-planner).
+3. Klik "Add file" -> "Upload files", lalu unggah SEMUA file di atas ke folder utama (root) repositori (timpa index.html lama jika sudah ada).
+4. Klik "Commit changes" dan tunggu 1-2 menit sampai situs GitHub Pages Anda aktif (contoh: https://username.github.io/wedding-planner/).
+
+LANGKAH 2 — BUAT FILE .APK DI PWABUILDER
+1. Buka https://www.pwabuilder.com/ di browser.
+2. Tempel URL GitHub Pages Anda, lalu klik "Start".
+3. Setelah pemeriksaan selesai, klik "Package For Stores".
+4. Pada bagian Android (Google Play / APK), klik "Generate Package" -> klik "Download Package".
+5. Ekstrak file ZIP hasil unduhan PWABuilder: di dalamnya sudah tersedia file .apk yang bisa langsung diinstal di HP Android!
